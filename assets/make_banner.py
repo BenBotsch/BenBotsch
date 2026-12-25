@@ -11,11 +11,11 @@ import numpy as np
 W, H = 1584, 396
 HEADLINE, HIGHLIGHT = "I TEACH MACHINES TO ", "SEE."
 SUBLINE = "2× BOOK AUTHOR  ·  SPRINGER  +  DE GRUYTER  ·  github.com/BenBotsch"
-# (x in -1..1, depth in 0..1, height, label); the scores are decoration, not measurements
+# (x in -1..1, depth in 0..1, height, label)
 PEAKS = [
-    (-0.02, 0.45, 48, "crazing 0.97"),
-    (0.40, 0.30, 62, "inclusion 0.99"),
-    (0.78, 0.55, 46, "scratches 0.98"),
+    (-0.02, 0.45, 112, "crazing"),
+    (0.40, 0.30, 140, "inclusion"),
+    (0.78, 0.55, 118, "scratches"),
 ]
 LASER_X = 0.20
 CYAN, VIOLET, PINK = np.array([40, 220, 255]), np.array([150, 90, 255]), np.array([255, 70, 190])
@@ -25,15 +25,15 @@ xs, zs = np.linspace(-1, 1, 130), np.linspace(0, 1, 48)
 X, Z = np.meshgrid(xs, zs)
 Y = 7 * np.sin(5 * X + 3 * Z) * np.cos(9 * Z - 2 * X) + 4 * np.sin(17 * X) * np.sin(13 * Z)
 for px, pz, height, _ in PEAKS:
-    Y += height * np.exp(-(((X - px) / 0.065) ** 2 + ((Z - pz) / 0.11) ** 2))
+    Y += height * np.exp(-(((X - px) / 0.08) ** 2 + ((Z - pz) / 0.13) ** 2))
 
 depth = 1 + 1.5 * Z
-SX, SY = W / 2 + X * 1350 / depth, 215 + 215 / depth - Y / depth
+SX, SY = W / 2 + X * 1350 / depth, 190 + 200 / depth - Y / depth
 
 
 def color(x: float, height: float, fade: float) -> str:
     t = (x + 1) / 2
-    k = min(max((height - 10) / 40, 0), 1)
+    k = min(max((height - 20) / 80, 0), 1)
     mixed = (CYAN * (1 - t) + VIOLET * t) * (1 - k) + PINK * k
     return "#{:02x}{:02x}{:02x}".format(*(int(v) for v in mixed * fade))
 
@@ -59,7 +59,7 @@ for j in range(len(zs) - 1, -1, -1):
                 f'stroke="{color(X[j, i], Y[j, i], fade / 3)}"/>'
             )
     for i in range(0, len(xs), 3):
-        if Y[j, i] > 18:
+        if Y[j, i] > 35:
             mesh.append(
                 f'<circle cx="{SX[j, i]:.1f}" cy="{SY[j, i]:.1f}" r="{2.4 * fade:.1f}" '
                 'fill="#ffc8f0"/>'
@@ -74,7 +74,7 @@ boxes: list[str] = []
 for px, pz, height, label in PEAKS:
     i, j = int(np.argmin(abs(xs - px))), int(np.argmin(abs(zs - pz)))
     cx, top = SX[j, i], SY[j - 3 : j + 4, i - 4 : i + 5].min()
-    left, up, right = cx - 56, top - 10, cx + 56
+    left, up, right = cx - 76, top - 10, cx + 76
     low = top + height / (1 + 1.5 * pz) + 14
     for x, y, dx, dy in [(left, up, 1, 1), (right, up, -1, 1), (left, low, 1, -1), (right, low, -1, -1)]:
         boxes.append(
@@ -82,9 +82,9 @@ for px, pz, height, label in PEAKS:
             f'stroke="{LIME}" stroke-width="3"/>'
         )
     boxes.append(
-        f'<rect x="{left:.1f}" y="{up - 22:.1f}" width="{len(label) * 8.25 + 12:.1f}" height="20" '
-        f'fill="{LIME}"/><text x="{left + 6:.1f}" y="{up - 7:.1f}" font-family="Consolas, monospace" '
-        f'font-weight="bold" font-size="15" fill="#080e14">{escape(label)}</text>'
+        f'<rect x="{left:.1f}" y="{up - 28:.1f}" width="{len(label) * 11 + 14:.1f}" height="26" '
+        f'fill="{LIME}"/><text x="{left + 7:.1f}" y="{up - 9:.1f}" font-family="Consolas, monospace" '
+        f'font-weight="bold" font-size="20" fill="#080e14">{escape(label)}</text>'
     )
 
 glows = "".join(
@@ -129,7 +129,7 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <g id="detections" fill="none" filter="url(#hud)">{"".join(boxes)}</g>
 <g id="headline">
 <text {title}><tspan fill="#ffffff">{escape(HEADLINE)}</tspan><tspan fill="url(#word)" filter="url(#neon)">{escape(HIGHLIGHT)}</tspan></text>
-<text x="470" y="124" font-family="Consolas, monospace" font-size="21" fill="#d6e2ff" xml:space="preserve">{escape(SUBLINE)}</text>
+<text x="470" y="132" font-family="Consolas, monospace" font-weight="bold" font-size="27" fill="#eef3ff" xml:space="preserve">{escape(SUBLINE)}</text>
 </g>
 </svg>
 """
