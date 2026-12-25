@@ -10,7 +10,7 @@ More about my work is on my [portfolio website](https://portfolio.bennybotsch.wo
 
 **[Surface Defect Inspection](https://github.com/BenBotsch/SurfaceDefectInspection)**
 
-Classifies six defect classes on steel surfaces (NEU-DET). A fine-tuned ResNet18 reaches 98.3 % test accuracy against 64.4 % for a HOG and linear SVM baseline. With ONNX Runtime it takes 9.7 ms per image on a CPU. An INT8 copy needs 5.7 ms and a quarter of the size, at 97.2 % accuracy. A C++ classifier on OpenCV DNN runs the same model, and a parity test compares its preprocessing with Python.
+Classifies six defect classes on steel surfaces (NEU-DET). A fine-tuned ResNet18 reaches more than 99 % test accuracy (mean of three seeds, 180 images) against just over 60 % for a HOG and linear SVM baseline. It is exported to ONNX, with an INT8 copy at a quarter of the size. A C++ classifier on OpenCV DNN runs the same model, and a parity test compares its preprocessing with Python.
 
 `PyTorch` `ONNX` `OpenCV` `C++` `CMake` `GitHub Actions`
 
