@@ -2,9 +2,16 @@
 
 Machine learning engineer in Berlin, focused on computer vision and MLOps. I take models from applied research into software that runs in production, and I care about the parts around the model that make it trustworthy, such as reproducible data, tests, CI and a clean path to deployment.
 
-Since 2020 I have been building AI software end to end, from image processing pipelines in C++ and OpenCV to neural networks in PyTorch, served through FastAPI and shipped in Docker. I also wrote a German textbook on machine learning (Springer Spektrum, 2023).
+Since 2020 I have been building AI software end to end, from image processing pipelines in C++ and OpenCV to neural networks in PyTorch, served through FastAPI and shipped in Docker.
 
 More about my work is on my [portfolio website](https://portfolio.bennybotsch.workers.dev/en/).
+
+## 📘 Books
+
+I am the sole author of two German textbooks.
+
+- **Maschinelles Lernen – Grundlagen und Anwendungen** (Machine Learning), Springer Spektrum, 2023. The [Python examples](https://github.com/BenBotsch/Maschinelles-Lernen) are public.
+- **Modellbildung und Simulation in den Ingenieurwissenschaften** (Modelling and Simulation in Engineering), De Gruyter, 2024.
 
 ## Projects
 
@@ -45,10 +52,8 @@ Python package for consistent matplotlib figures in light and dark, exported as 
 
 Python · C++ · PyTorch · TensorFlow · OpenCV · ONNX · scikit-learn · MLflow · FastAPI · Docker · CMake · Conan · GitLab CI · GitHub Actions · SQL · React
 
-## Publications
+## Article
 
-- *Maschinelles Lernen – Grundlagen und Anwendungen. Mit Beispielen in Python.* Springer Spektrum, 2023. Sole author.
-- *Modellbildung und Simulation in den Ingenieurwissenschaften. Mit Beispielen in Matlab und Simulink.* De Gruyter, 2024. Sole author.
 - *Classification of fracture characteristics and fracture mechanisms using deep learning and topography data.* De Gruyter, 2023. Co-author.
 
 ## Contact
