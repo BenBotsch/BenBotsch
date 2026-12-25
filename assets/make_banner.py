@@ -93,7 +93,7 @@ glows = "".join(
     f'<stop offset=".62" stop-color="{c}" stop-opacity=".18"/>'
     f'<stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
     for n, (cx, cy, r, c) in enumerate(
-        [(1330, 140, 420, "#5a1482"), (760, 420, 480, "#004b7d"), (180, 60, 300, "#0f1950")]
+        [(1330, 140, 420, "#0d0214"), (760, 420, 480, "#000a13"), (180, 60, 300, "#02030b")]
     )
 )
 back = "".join(
@@ -119,11 +119,11 @@ title = (
     'font-weight="bold" font-size="70" xml:space="preserve"'
 )
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<defs>{glows}{glow_filter("mesh", [2, 9])}{glow_filter("laser", [4, 14])}{glow_filter("hud", [5])}
+<defs>{glows}{glow_filter("mesh", [2])}{glow_filter("laser", [4, 14])}{glow_filter("hud", [5])}
 {glow_filter("neon", [6, 16])}
 <linearGradient id="word" gradientUnits="userSpaceOnUse" x1="1196" x2="1336"><stop offset="0" stop-color="#28dcff"/>
 <stop offset="1" stop-color="#ff46be"/></linearGradient></defs>
-<g style="isolation:isolate"><rect width="{W}" height="{H}" fill="#050712"/>{back}</g>
+<g style="isolation:isolate"><rect width="{W}" height="{H}" fill="#000002"/>{back}</g>
 <g id="mesh" fill="none" stroke-width="1" filter="url(#mesh)" style="mix-blend-mode:screen">{"".join(mesh)}</g>
 <g id="laser" fill="none" stroke-width="1" filter="url(#laser)">{"".join(laser)}</g>
 <g id="detections" fill="none" filter="url(#hud)">{"".join(boxes)}</g>
