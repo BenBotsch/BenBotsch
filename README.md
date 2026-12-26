@@ -17,7 +17,7 @@ I am the sole author of two German textbooks.
 
 **[Surface Defect Inspection](https://github.com/BenBotsch/SurfaceDefectInspection)**
 
-Classifies six defect classes on steel surfaces (NEU-DET). A fine-tuned ResNet18 reaches more than 99 % test accuracy (mean of three seeds, 180 images) against just over 60 % for a HOG and linear SVM baseline. It is exported to ONNX, with an INT8 copy at a quarter of the size. A C++ classifier on OpenCV DNN runs the same model, and a parity test compares its preprocessing with Python.
+Classifies six defect classes on steel surfaces (NEU-DET). A fine-tuned ResNet18 reaches more than 99 % test accuracy (mean of three seeds, 180 images) against just over 60 % for a HOG and linear SVM baseline. It is exported to ONNX, with an INT8 copy at a quarter of the size. A C++ classifier on OpenCV DNN runs the same model, and a parity test compares its preprocessing with Python. Try the [live demo in the browser](https://benbotsch.github.io/SurfaceDefectInspection/).
 
 `PyTorch` `ONNX` `OpenCV` `C++` `CMake` `GitHub Actions`
 
@@ -50,7 +50,7 @@ Python package for consistent matplotlib figures in light and dark, exported as 
 
 ## Tech stack
 
-Python · C++ · PyTorch · TensorFlow · OpenCV · ONNX · scikit-learn · MLflow · FastAPI · Docker · CMake · Conan · GitLab CI · GitHub Actions · SQL · React
+Python · C++ · PyTorch · TensorFlow · OpenCV · ONNX · scikit-learn · MLflow · FastAPI · Docker · CMake · Conan · GitLab CI · GitHub Actions · SQL · TypeScript · React
 
 ## Article
 
