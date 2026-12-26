@@ -1,3 +1,5 @@
+![I teach machines to see. Benny Botsch, Machine Learning Engineer for computer vision and MLOps, author of two textbooks.](assets/banner-github.png)
+
 # Hi, I'm Benny
 
 Machine learning engineer in Berlin, focused on computer vision and MLOps. I take models from applied research into software that runs in production, and I care about the parts around the model that make it trustworthy, such as reproducible data, tests, CI and a clean path to deployment.

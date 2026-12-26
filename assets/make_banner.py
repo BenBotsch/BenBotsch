@@ -1,6 +1,10 @@
-"""Write banner.svg (1584x396, LinkedIn). Edit the constants, then: uv run --with numpy make_banner.py
+"""Write banner-linkedin.svg and banner-github.svg (1584x396).
 
-The profile photo covers the lower left (x < 440, y > 200), so keep content right of it.
+Run with: uv run --with numpy make_banner.py
+The LinkedIn profile photo covers the lower left (x < 440, y > 200), so that variant keeps its
+text right of it. GitHub covers nothing and gets centred, larger text.
+The README embeds banner-github.png, a 1584x396 browser screenshot of the SVG, so that the fonts
+do not depend on the viewer.
 """
 
 from pathlib import Path
@@ -10,16 +14,17 @@ import numpy as np
 
 W, H = 1584, 396
 HEADLINE, HIGHLIGHT = "I TEACH MACHINES TO ", "SEE."
-SUBLINE = "2× BOOK AUTHOR  ·  SPRINGER  +  DE GRUYTER  ·  github.com/BenBotsch"
+ROLE = "Machine Learning Engineer  ·  Computer Vision & MLOps"
+BOOKS = "Author of two textbooks  ·  Springer Spektrum  ·  De Gruyter"
 # (x in -1..1, depth in 0..1, height, label)
 PEAKS = [
-    (-0.02, 0.45, 112, "crazing"),
-    (0.40, 0.30, 140, "inclusion"),
-    (0.78, 0.55, 118, "scratches"),
+    (-0.02, 0.45, 82, None),
+    (0.40, 0.30, 108, "scratches"),
+    (0.78, 0.55, 86, None),
 ]
 LASER_X = 0.20
 CYAN, VIOLET, PINK = np.array([40, 220, 255]), np.array([150, 90, 255]), np.array([255, 70, 190])
-LIME = "#beff5a"
+ACCENT = "#28dcff"
 
 xs, zs = np.linspace(-1, 1, 130), np.linspace(0, 1, 48)
 X, Z = np.meshgrid(xs, zs)
@@ -28,7 +33,7 @@ for px, pz, height, _ in PEAKS:
     Y += height * np.exp(-(((X - px) / 0.08) ** 2 + ((Z - pz) / 0.13) ** 2))
 
 depth = 1 + 1.5 * Z
-SX, SY = W / 2 + X * 1350 / depth, 190 + 200 / depth - Y / depth
+SX, SY = W / 2 + X * 1350 / depth, 196 + 180 / depth - Y / depth
 
 
 def color(x: float, height: float, fade: float) -> str:
@@ -72,6 +77,8 @@ laser += [f'<path d="M{x:.1f} {y:.1f} v-70" stroke="#147060"/>' for x, y in scan
 
 boxes: list[str] = []
 for px, pz, height, label in PEAKS:
+    if label is None:
+        continue
     i, j = int(np.argmin(abs(xs - px))), int(np.argmin(abs(zs - pz)))
     cx, top = SX[j, i], SY[j - 3 : j + 4, i - 4 : i + 5].min()
     left, up, right = cx - 76, top - 10, cx + 76
@@ -79,11 +86,11 @@ for px, pz, height, label in PEAKS:
     for x, y, dx, dy in [(left, up, 1, 1), (right, up, -1, 1), (left, low, 1, -1), (right, low, -1, -1)]:
         boxes.append(
             f'<path d="M{x + 22 * dx:.1f} {y:.1f} H{x:.1f} V{y + 16 * dy:.1f}" '
-            f'stroke="{LIME}" stroke-width="3"/>'
+            f'stroke="{ACCENT}" stroke-width="3"/>'
         )
     boxes.append(
         f'<rect x="{left:.1f}" y="{up - 28:.1f}" width="{len(label) * 11 + 14:.1f}" height="26" '
-        f'fill="{LIME}"/><text x="{left + 7:.1f}" y="{up - 9:.1f}" font-family="Consolas, monospace" '
+        f'fill="{ACCENT}"/><text x="{left + 7:.1f}" y="{up - 9:.1f}" font-family="Consolas, monospace" '
         f'font-weight="bold" font-size="20" fill="#080e14">{escape(label)}</text>'
     )
 
@@ -114,23 +121,25 @@ def glow_filter(name: str, radii: list[int]) -> str:
     )
 
 
-title = (
-    'x="466" y="80" font-family="Bahnschrift, \'DIN Alternate\', sans-serif" '
-    'font-weight="bold" font-size="70" xml:space="preserve"'
-)
-svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+def build(x: int, anchor: str, role_size: int, books_size: int) -> str:
+    font = "font-family=\"Bahnschrift, 'DIN Alternate', sans-serif\""
+    place = f'x="{x}" text-anchor="{anchor}" {font} xml:space="preserve"'
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs>{glows}{glow_filter("mesh", [2])}{glow_filter("laser", [4, 14])}{glow_filter("hud", [5])}
-{glow_filter("neon", [6, 16])}
-<linearGradient id="word" gradientUnits="userSpaceOnUse" x1="1196" x2="1336"><stop offset="0" stop-color="#28dcff"/>
-<stop offset="1" stop-color="#ff46be"/></linearGradient></defs>
+</defs>
 <g style="isolation:isolate"><rect width="{W}" height="{H}" fill="#000002"/>{back}</g>
 <g id="mesh" fill="none" stroke-width="1" filter="url(#mesh)" style="mix-blend-mode:screen">{"".join(mesh)}</g>
 <g id="laser" fill="none" stroke-width="1" filter="url(#laser)">{"".join(laser)}</g>
 <g id="detections" fill="none" filter="url(#hud)">{"".join(boxes)}</g>
 <g id="headline">
-<text {title}><tspan fill="#ffffff">{escape(HEADLINE)}</tspan><tspan fill="url(#word)" filter="url(#neon)">{escape(HIGHLIGHT)}</tspan></text>
-<text x="470" y="132" font-family="Consolas, monospace" font-weight="bold" font-size="27" fill="#eef3ff" xml:space="preserve">{escape(SUBLINE)}</text>
+<text {place} y="104" font-weight="bold" font-size="70"><tspan fill="#ffffff">{escape(HEADLINE)}</tspan><tspan fill="{ACCENT}">{escape(HIGHLIGHT)}</tspan></text>
+<text {place} y="154" font-size="{role_size}" fill="#eef3ff">{escape(ROLE)}</text>
+<text {place} y="191" font-size="{books_size}" fill="#9fb0cc">{escape(BOOKS)}</text>
 </g>
 </svg>
 """
-Path(__file__).with_name("banner.svg").write_text(svg, encoding="utf-8", newline="\n")
+
+
+for name, args in {"linkedin": (470, "start", 31, 23), "github": (W // 2, "middle", 36, 28)}.items():
+    target = Path(__file__).with_name(f"banner-{name}.svg")
+    target.write_text(build(*args), encoding="utf-8", newline="\n")
